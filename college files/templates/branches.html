@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Select Branch</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="background-blur"></div>
+
+  <div class="overlay">
+    <h1>{{ year }} - Select Your Branch</h1>
+
+    {% if session.get('student_logged_in') %}
+      <p style="font-weight: 500;">🎓 Logged in as: {{ session['student_email'] }}</p>
+    {% endif %}
+
+    <div class="buttons">
+      {% for branch in branches %}
+        <a href="{{ url_for('student_subjects', year=year, branch=branch) }}">{{ branch }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="buttons" style="margin-top: 20px;">
+      <a href="{{ url_for('student_home') }}">← Back to Year Selection</a>
+      <a href="{{ url_for('student_logout') }}">Logout</a>
+    </div>
+  </div>
+</body>
+</html>

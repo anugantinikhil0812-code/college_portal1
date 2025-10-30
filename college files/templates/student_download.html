@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>{{ branch }} Downloads</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="background-blur"></div>
+
+  <div class="overlay">
+    <h1>{{ branch }} - Downloads ({{ year }})</h1>
+
+    {% if session.get('student_logged_in') %}
+      <p style="font-weight: 500;">🎓 Logged in as: {{ session['student_email'] }}</p>
+    {% endif %}
+
+    <div class="subject-container">
+      {% for category, files in files_by_category.items() %}
+        <div class="subject-card">
+          <h2>{{ category }}</h2>
+          <ul>
+            {% for file in files %}
+              <li><a class="filename" href="{{ url_for('serve_file', year=year, branch=branch, category=category, filename=file) }}">{{ file }}</a></li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </div>
+
+    <div class="buttons" style="margin-top: 30px;">
+      <a href="{{ url_for('student_branch_select', year=year) }}">← Back to Branches</a>
+      <a href="{{ url_for('student_logout') }}">Logout</a>
+    </div>
+  </div>
+</body>
+</html>

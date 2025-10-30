@@ -1,0 +1,223 @@
+/* Base layout */
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: url('/static/campus 1.jpg') no-repeat center center fixed;
+  background-size: cover;
+  padding: 20px;
+  color: #111827;
+}
+
+/* Blurred background layer */
+.background-blur {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  backdrop-filter: blur(6px);
+  z-index: -1;
+}
+
+/* Translucent overlay with glass effect */
+.overlay {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 40px;
+  border-radius: 16px;
+  max-width: 720px;
+  margin: 60px auto;
+  color: #111827;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Header styling */
+h1 {
+  color: #1E3A8A;
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+/* Logo styling with blur control */
+.logo.clear-image {
+  width: 80px;
+  margin-bottom: 20px;
+  opacity: 0.6;
+  mix-blend-mode: lighten;
+  filter: blur(4px);
+  transition: filter 0.3s ease;
+}
+
+/* Blur slider styling */
+#blurSlider {
+  width: 100%;
+  max-width: 300px;
+  margin: 10px auto 20px;
+  display: block;
+}
+
+/* Button styles */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(140px, 1fr));
+  gap: 1.5rem;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.buttons a {
+  display: inline-block;
+  padding: 1rem 2rem;
+  font-size: 1.1em;
+  font-weight: 600;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(135deg, #3B82F6, #10B981);
+  border-radius: 2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: center;
+}
+
+.buttons a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Filename links */
+.filename {
+  color: #1E3A8A;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.filename:hover {
+  color: #10B981;
+  text-decoration: underline;
+}
+
+/* Subject section */
+.subject-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.subject-card {
+  background-color: #ffffff;
+  border: 2px solid #3B82F6;
+  border-radius: 12px;
+  padding: 20px;
+  width: 300px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.subject-card h2 {
+  margin-top: 0;
+  color: #1E3A8A;
+  font-size: 20px;
+}
+
+.subject-card ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.subject-card li {
+  margin: 8px 0;
+}
+
+/* ============================= */
+/* Student Login & Dashboard UI */
+/* ============================= */
+
+/* Login form container */
+.login-form {
+  background: rgba(255, 255, 255, 0.3);
+  padding: 30px;
+  border-radius: 16px;
+  max-width: 400px;
+  margin: 80px auto;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Input fields */
+.login-form input[type="email"],
+.login-form input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  margin: 12px 0;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.6);
+  font-size: 1em;
+  color: #111827;
+}
+
+/* Submit button */
+.login-form button {
+  padding: 12px 24px;
+  font-size: 1em;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #3B82F6, #10B981);
+  border: none;
+  border-radius: 2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Error message */
+.login-form .error {
+  color: #DC2626;
+  font-weight: 500;
+  margin-top: 10px;
+}
+
+/* Dashboard container */
+.dashboard {
+  background: rgba(255, 255, 255, 0.25);
+  padding: 40px;
+  border-radius: 16px;
+  max-width: 600px;
+  margin: 60px auto;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* Dashboard links */
+.dashboard a {
+  display: inline-block;
+  margin: 20px 10px;
+  padding: 12px 24px;
+  font-size: 1em;
+  font-weight: 600;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(135deg, #3B82F6, #10B981);
+  border-radius: 2rem;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dashboard a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+}

@@ -1,0 +1,58 @@
+<!-- templates/admin_upload.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Upload</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="overlay">
+    <h1>📤 Upload File to Subject</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul>
+          {% for category, message in messages %}
+            <li style="color: {% if category == 'error' %}red{% elif category == 'warning' %}orange{% else %}green{% endif %};">
+              {{ message }}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST" enctype="multipart/form-data">
+      <label>Year:</label>
+      <select name="year" required>
+        {% for y in years %}
+          <option value="{{ y }}">{{ y }}</option>
+        {% endfor %}
+      </select><br>
+
+      <label>Branch:</label>
+      <select name="branch" required>
+        {% for b in branches %}
+          <option value="{{ b }}">{{ b }}</option>
+        {% endfor %}
+      </select><br>
+
+      <label>Category:</label>
+      <select name="category" required>
+        <option value="Notes">Notes</option>
+        <option value="Papers">Papers</option>
+        <option value="Labs">Labs</option>
+      </select><br>
+
+      <label>Subject Name:</label>
+      <input type="text" name="subject" required><br>
+
+      <label>Upload File:</label>
+      <input type="file" name="file" required><br>
+
+      <button type="submit">Upload</button>
+    </form>
+
+    <a href="{{ url_for('admin_dashboard') }}">← Back to Dashboard</a>
+  </div>
+</body>
+</html>

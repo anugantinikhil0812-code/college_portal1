@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Student Portal</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="background-blur"></div>
+
+  <div class="overlay">
+    <h1>Select Your Year</h1>
+
+    {% if session.get('student_logged_in') %}
+      <p style="font-weight: 500;">🎓 Logged in as: {{ session['student_email'] }}</p>
+    {% endif %}
+
+    <div class="buttons">
+      {% for year in years %}
+        <a href="{{ url_for('student_branch_select', year=year) }}">{{ year }}</a>
+      {% endfor %}
+    </div>
+
+    <div class="buttons" style="margin-top: 40px;">
+      {% if session.get('student_logged_in') %}
+        <a href="{{ url_for('student_logout') }}">🚪 Logout</a>
+      {% else %}
+        <a href="{{ url_for('student_login') }}">🔐 Student Login</a>
+      {% endif %}
+    </div>
+
+    <div class="buttons" style="margin-top: 20px;">
+      <a href="{{ url_for('landing') }}">← Back to Home</a>
+    </div>
+  </div>
+</body>
+</html>

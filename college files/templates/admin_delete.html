@@ -1,0 +1,79 @@
+<!-- templates/admin_delete.html -->
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Delete Files</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="overlay">
+    <h1>🗑️ Delete Uploaded Files</h1>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul>
+          {% for category, message in messages %}
+            <li style="color: {% if category == 'error' %}red{% elif category == 'warning' %}orange{% else %}green{% endif %};">
+              {{ message }}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <!-- 🔍 Show Files Form -->
+    <form method="POST">
+      <input type="hidden" name="action" value="show">
+
+      <label>Year:</label>
+      <select name="year" required>
+        {% for y in years %}
+          <option value="{{ y }}" {% if request.form.year == y %}selected{% endif %}>{{ y }}</option>
+        {% endfor %}
+      </select><br>
+
+      <label>Branch:</label>
+      <select name="branch" required>
+        {% for b in branches %}
+          <option value="{{ b }}" {% if request.form.branch == b %}selected{% endif %}>{{ b }}</option>
+        {% endfor %}
+      </select><br>
+
+      <label>Subject (optional):</label>
+      <input type="text" name="subject" value="{{ request.form.subject }}"><br>
+
+      <label>Category (optional):</label>
+      <select name="category">
+        <option value="">-- Select Category --</option>
+        {% for c in categories %}
+          <option value="{{ c }}" {% if request.form.category == c %}selected{% endif %}>{{ c }}</option>
+        {% endfor %}
+      </select><br>
+
+      <button type="submit">Show Files</button>
+    </form>
+
+    <!-- 🗑️ Delete File Form -->
+    {% if files %}
+      <h2>Files Found:</h2>
+      <form method="POST">
+        <input type="hidden" name="action" value="delete">
+        <input type="hidden" name="year" value="{{ request.form.year }}">
+        <input type="hidden" name="branch" value="{{ request.form.branch }}">
+        <input type="hidden" name="subject" value="{{ request.form.subject }}">
+        <input type="hidden" name="category" value="{{ request.form.category }}">
+
+        {% for f in files %}
+          <button type="submit" name="delete_file" value="{{ f }}" class="delete-button">
+            🗑️ Delete {{ f }}
+          </button><br>
+        {% endfor %}
+      </form>
+    {% elif request.method == 'POST' and request.form.action == 'show' %}
+      <p>No files found in the selected folder.</p>
+    {% endif %}
+
+    <br><a href="{{ url_for('admin_dashboard') }}">← Back to Dashboard</a>
+  </div>
+</body>
+</html>

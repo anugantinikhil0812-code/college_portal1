@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Welcome</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="background-blur"></div>
+
+  <div class="overlay">
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="College Logo" style="height: 80px;">
+    <h1>Welcome to College Resource Portal</h1>
+
+    {% if session.get('student_logged_in') %}
+      <p style="font-weight: 500;">🎓 Logged in as: {{ session['student_email'] }}</p>
+    {% endif %}
+
+    <div class="buttons">
+      <a href="{{ url_for('student_entry') }}">👨‍🎓 Student</a>
+      <a href="/admin/login">🧑‍💼 Admin</a>
+      <a href="{{ url_for('about') }}">ℹ️ About</a>
+      <a href="{{ url_for('feedback') }}">🗣️ Feedback</a>
+    </div>
+  </div>
+</body>
+</html>

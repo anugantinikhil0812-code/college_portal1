@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>About</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="background-blur"></div>
+
+  <div class="overlay">
+    <h1>About This Portal</h1>
+
+    {% if session.get('student_logged_in') %}
+      <p style="font-weight: 500;">🎓 Logged in as: {{ session['student_email'] }}</p>
+    {% endif %}
+
+    <p>This portal helps students access study materials organized by year and branch.</p>
+    <p>Built by <strong>Anuganti Nikhil</strong> using Flask, HTML, and CSS. Designed for clarity, security, and ease of use.</p>
+
+    <div class="buttons" style="margin-top: 20px;">
+      <a href="{{ url_for('landing') }}">← Back to Home</a>
+      {% if session.get('student_logged_in') %}
+        <a href="{{ url_for('student_logout') }}">Logout</a>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>

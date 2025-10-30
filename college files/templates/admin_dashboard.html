@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="background-blur"></div>
+
+  <div class="overlay">
+    <h1>Welcome, Admin</h1>
+
+    {% if session.get('admin_username') %}
+      <p style="font-weight: 500;">🧑‍💼 Logged in as: {{ session['admin_username'] }}</p>
+    {% endif %}
+
+    <div class="buttons">
+      <a href="{{ url_for('admin_upload') }}">📤 Upload PDF</a>
+      <a href="{{ url_for('admin_delete') }}">🗑️ Delete PDF</a>
+      <a href="{{ url_for('admin_logout') }}">🚪 Logout</a>
+    </div>
+  </div>
+</body>
+</html>
